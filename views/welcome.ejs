@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | AMS Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"> 
+       <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.12) 0px, transparent 50%);
+            color: #f8fafc;
+        }
+
+        .main-glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .side-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.5);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 md:p-10">
+
+    <div class="main-glass max-w-6xl w-full flex flex-col md:flex-row overflow-hidden min-h-[600px]">
+
+        <div class="w-full md:w-80 side-panel p-10 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 mb-12">
+                    <div class="bg-indigo-600 w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <i class="fas fa-layer-group text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-white">AMS <span class="text-indigo-400">Pro</span></span>
+                </div>
+
+                <div class="bg-indigo-600/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/30">
+                    <i class="fas fa-pen-nib text-indigo-400 text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-1">Get Started</h2>
+                <p class="text-sm text-gray-400 mb-10">Join our creative workspace.</p>
+
+                <div class="space-y-4">
+                    <% if (!user) { %>
+                        <a href="/login" class="btn-primary flex items-center justify-center gap-3 w-full text-white font-bold py-4 px-6 rounded-2xl">
+                            <span>Login</span>
+                            <i class="fas fa-sign-in-alt text-sm opacity-80"></i>
+                        </a>
+                        
+                        <a href="/signup" class="flex items-center justify-center gap-3 w-full bg-white/5 border border-white/10 text-white hover:bg-white/10 font-bold py-4 px-6 rounded-2xl transition">
+                            <span>Create Account</span>
+                        </a>
+
+                        <a href="/home" class="flex items-center justify-center gap-3 w-full bg-white/5 border border-white/10 text-gray-400 hover:bg-white/10 hover:text-white font-bold py-4 px-6 rounded-2xl transition">
+                            <i class="fas fa-compass text-sm"></i>
+                            <span>Browse as Guest</span>
+                        </a>
+
+                    <% } else { %>
+                        <a href="/home" class="btn-primary flex items-center justify-center gap-3 w-full text-white font-bold py-4 px-6 rounded-2xl">
+                            <span>Home</span>
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+
+                        <a href="/logout" class="flex items-center justify-center gap-3 w-full bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 font-bold py-4 px-6 rounded-2xl transition">
+                            <span>Logout</span>
+                        </a>
+                    <% } %> 
+
+                    <a href="/learnmore" class="flex items-center justify-center gap-3 w-full text-indigo-300 hover:text-white font-semibold py-4 px-6 transition text-sm">
+                        <i class="fas fa-circle-info"></i>
+                        <span>Discovery More</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hidden md:block">
+                <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-black">AMS Engine • v2.0.1</p>
+            </div>
+        </div>
+
+        <div class="flex-1 p-8 md:p-16 relative flex flex-col justify-center overflow-hidden">
+            <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80" 
+                     alt="office" 
+                     class="w-full h-full object-cover"
+                     loading="eager"
+                     fetchpriority="high">
+            </div>
+
+            <div class="relative z-10">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-8 h-[1px] bg-indigo-500"></span>
+                    <span class="text-indigo-400 font-bold text-xs tracking-[0.3em] uppercase">AMS PRO ECOSYSTEM</span>
+                </div>
+                
+                <span class="inline-block px-4 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-bold text-xs tracking-widest uppercase mb-6">
+                    Next-Gen Article Management
+                </span>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-8 leading-tight tracking-tighter">
+                    Write. <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Organize.</span><br>
+                    Secure.
+                </h1>
+
+                <div class="max-w-md space-y-8">
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        A high-performance environment designed for modern editors who prioritize speed and data integrity.
+                    </p>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:scale-110 transition">
+                                <i class="fas fa-check text-indigo-400 text-xs"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-300">JWT Secure Authentication</span>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:scale-110 transition">
+                                <i class="fas fa-check text-indigo-400 text-xs"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-300">Real-time Article Preview</span>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:scale-110 transition">
+                                <i class="fas fa-check text-indigo-400 text-xs"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-300">Intuitive CRUD Dashboard</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

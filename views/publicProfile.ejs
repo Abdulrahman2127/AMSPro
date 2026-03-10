@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= profileUser.username %> | AMS Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.15) 0px, transparent 50%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2.5rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(99, 102, 241, 0.05);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .cover-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+
+        <div class="flex justify-between items-center mb-10">
+            <a href="/home" class="bg-white/5 hover:bg-white/10 backdrop-blur-md px-6 py-3 rounded-2xl transition-all border border-white/10 text-sm font-bold flex items-center gap-2">
+                <i class="fas fa-arrow-left text-xs"></i> Back Home
+            </a>
+            <span class="text-xl font-bold tracking-tight">AMS <span class="text-indigo-400">Pro</span></span>
+        </div>
+
+        <div class="glass-panel overflow-hidden mb-10">
+            
+            <div class="h-52 relative overflow-hidden">
+                <% if (profileUser.cover) { %>
+                    <img src="/uploads/<%= profileUser.cover %>" class="w-full h-full object-cover absolute inset-0">
+                <% } else { %>
+                    <div class="absolute inset-0 cover-gradient opacity-50"></div>
+                <% } %>
+                <div class="absolute inset-0" style="background: radial-gradient(ellipse at 70% 50%, rgba(99,102,241,0.3) 0%, transparent 70%);"></div>
+            </div>
+
+            <div class="px-8 md:px-16 pb-12">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mt-6 mb-10 gap-6">                    
+                   <div class="flex flex-col md:flex-row items-center md:items-end gap-6">
+                        <div class="relative">
+                            <img src="<%= profileUser.avatar ? '/uploads/' + profileUser.avatar : 'https://ui-avatars.com/api/?name=' + profileUser.username + '&background=6366f1&color=fff&size=200' %>"
+                                 class="w-36 h-36 rounded-[2rem] border-[6px] border-[#0f172a] object-cover shadow-2xl"
+                                 onerror="this.src='https://ui-avatars.com/api/?name=<%= profileUser.username %>&background=6366f1&color=fff&size=200'">
+                            <div class="absolute -bottom-2 -right-2 w-6 h-6 bg-emerald-500 rounded-full border-2 border-[#0f172a]"></div>
+                        </div>
+                        <div class="text-center md:text-left pb-2 mt-4 md:mt-0">
+                            <div class="flex items-center gap-3 justify-center md:justify-start mb-1">
+                                <h1 class="text-4xl font-extrabold text-white"><%= profileUser.username %></h1>
+                                <span class="px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-bold rounded-full uppercase tracking-widest">Author</span>
+                            </div>
+                            
+                            <p class="text-gray-400 text-sm max-w-md leading-relaxed ">
+                                <%= profileUser.bio || 'No bio yet.' %>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="stat-card p-6 text-center">
+                        <div class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-newspaper text-indigo-400 text-sm"></i>
+                        </div>
+                        <p class="text-3xl font-black text-white"><%= articles.length %></p>
+                        <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest mt-1">Articles</p>
+                    </div>
+                    <div class="stat-card p-6 text-center">
+                        <div class="w-10 h-10 bg-pink-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-heart text-pink-400 text-sm"></i>
+                        </div>
+                        <p class="text-3xl font-black text-white">
+                            <%= articles.reduce((sum, a) => sum + (a.likes || 0), 0) %>
+                        </p>
+                        <p class="text-[10px] font-bold text-pink-400 uppercase tracking-widest mt-1">Total Likes</p>
+                    </div>
+                    <div class="stat-card p-6 text-center">
+                        <div class="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-calendar text-purple-400 text-sm"></i>
+                        </div>
+                        <p class="text-2xl font-black text-white">
+                            <%= moment(profileUser.createdAt).format("MMM YYYY") %>
+                        </p>
+                        <p class="text-[10px] font-bold text-purple-400 uppercase tracking-widest mt-1">Joined</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl font-extrabold text-white flex items-center gap-3">
+                <div class="w-8 h-8 bg-indigo-500/10 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-newspaper text-indigo-400 text-sm"></i>
+                </div>
+                Articles by <span class="text-indigo-400 ml-2"><%= profileUser.username %></span>
+            </h2>
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-widest"><%= articles.length %> total</span>
+        </div>
+
+        <% if (articles.length === 0) { %>
+            <div class="text-center py-24 glass-panel">
+                <div class="w-20 h-20 bg-indigo-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-folder-open text-3xl text-indigo-400/50"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">No articles yet</h3>
+                <p class="text-gray-500 text-sm">This author hasn't published anything yet.</p>
+            </div>
+        <% } else { %>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <% articles.forEach(element => { %>
+                    <div class="card p-6 flex flex-col h-full">
+                        <h2 class="text-lg font-bold text-indigo-400 mb-3 line-clamp-2">
+                            <%= element.title %>
+                        </h2>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4 flex-grow line-clamp-3">
+                            <%= element.summary %>
+                        </p>
+                        <div class="flex items-center gap-2 mb-5 text-[10px] text-gray-500 uppercase tracking-wider font-semibold">
+                            <i class="fas fa-calendar-alt text-indigo-500/40"></i>
+                            <span><%= moment(element.createdAt).format("MMM DD, YYYY") %></span>
+                            <span class="ml-auto flex items-center gap-1.5 px-2.5 py-1 bg-pink-500/10 border border-pink-500/20 rounded-lg text-pink-400">
+                                <i class="fas fa-heart text-[9px]"></i>
+                                <%= element.likes %>
+                            </span>
+                        </div>
+                        <a href="/readmore/<%= element._id %>"
+                           class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20">
+                            Read Full Article <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <p class="text-center text-indigo-100/10 mt-16 text-[10px] font-bold uppercase tracking-[0.5em]">System Core v2.0</p>
+    </div>
+
+</body>
+</html>

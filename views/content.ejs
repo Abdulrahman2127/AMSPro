@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Overview | AMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"> 
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.15) 0px, transparent 50%);
+            color: #f8fafc;
+        }
+        .bento-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .bento-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: scale(1.01);
+        }
+        .image-overlay {
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+        }
+    </style>
+</head>
+<body class="antialiased py-12 px-6">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+                Master Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Content</span>
+            </h1>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">The ultimate workspace for article management, secured by JWT and optimized for performance.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-full">
+            
+            <div class="md:col-span-2 md:row-span-2 bento-card relative min-h-[400px]">
+                <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=1000" 
+                     alt="Writing" class="absolute inset-0 w-full h-full object-cover opacity-50">
+                <div class="absolute inset-0 image-overlay flex flex-col justify-end p-10">
+                    <span class="text-indigo-400 font-bold uppercase tracking-widest text-sm mb-2">Our Vision</span>
+                    <h2 class="text-3xl font-bold mb-4">Focus on your creativity, we handle the rest.</h2>
+                    <p class="text-gray-300 mb-6">A central hub for all your thoughts and drafts, protected by industry-standard encryption.</p>
+                    <a href="/" class="w-fit bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3 rounded-full font-bold transition flex items-center gap-2">
+                        Back to Dashboard <i class="fas fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bento-card p-8 flex items-center gap-8">
+                <div class="flex-1">
+                    <h3 class="text-xl font-bold mb-2">Secure Authentication</h3>
+                    <p class="text-gray-400 text-sm">Every request is validated via JSON Web Tokens (JWT) for maximum privacy.</p>
+                </div>
+                <div class="hidden sm:block w-32 h-32 rounded-2xl overflow-hidden shadow-2xl rotate-3">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="bento-card p-8 group">
+                <div class="w-12 h-12 bg-indigo-500/20 text-indigo-400 rounded-xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                    <i class="fas fa-bolt text-xl"></i>
+                </div>
+                <h3 class="font-bold mb-2">Real-time Actions</h3>
+                <p class="text-gray-400 text-xs leading-relaxed">Experience zero lag when creating or updating your library.</p>
+            </div>
+
+            <div class="bento-card p-8 group">
+                <div class="w-12 h-12 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center mb-6 group-hover:bg-purple-500 group-hover:text-white transition-all">
+                    <i class="fas fa-wand-magic-sparkles text-xl"></i>
+                </div>
+                <h3 class="font-bold mb-2">Clean UI</h3>
+                <p class="text-gray-400 text-xs leading-relaxed">Minimalist interface designed to keep you in the flow state.</p>
+            </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <div class="bento-card p-8">
+                <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=500" class="w-full h-32 object-cover rounded-xl mb-6 opacity-80">
+                <h4 class="font-bold mb-2 italic">CRUD Management</h4>
+                <p class="text-gray-500 text-xs italic">Complete control over creating, reading, updating, and deleting articles.</p>
+            </div>
+            <div class="md:col-span-2 bento-card p-8 flex flex-col justify-center bg-gradient-to-br from-indigo-900/20 to-transparent">
+                <div class="flex items-center gap-4 mb-4">
+                    <i class="fas fa-search text-2xl text-indigo-400"></i>
+                    <h4 class="text-2xl font-bold italic">Instant Global Search</h4>
+                </div>
+                <p class="text-gray-400 italic">Never lose your work. Find any article across your entire database instantly with our lightning-fast search algorithm.</p>
+            </div>
+        </div>
+
+        <footer class="mt-20 pt-10 border-t border-white/5 text-center text-gray-500 text-sm">
+            <p>&copy; 2026 AMS Platform. Built for the creators of tomorrow.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

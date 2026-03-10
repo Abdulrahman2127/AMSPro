@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Article Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"> 
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.15) 0px, transparent 50%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            color: white;
+        }
+        .input-field:focus {
+            border-color: #6366f1;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+            outline: none;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+        }
+        .back-link {
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            color: #818cf8;
+            transform: translateX(-4px);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-6 min-h-screen">
+
+    <div class="mb-6">
+        <a href="/" class="back-link flex items-center gap-2 text-indigo-100/40 text-sm font-semibold">
+            <i class="fas fa-chevron-left text-xs"></i>
+            Back to Welcome Page
+        </a>
+    </div>
+
+    <div class="glass-card max-w-lg w-full p-8 md:p-10 relative overflow-hidden">
+        <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-purple-500/10 blur-[60px] rounded-full"></div>
+        
+        <div class="relative z-10 text-center mb-8">
+            <div class="w-14 h-14 bg-purple-500/10 border border-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-user-plus text-purple-400 text-xl"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Create Account</h2>
+            <p class="text-indigo-100/50 font-medium">Join our community of writers today</p>
+        </div>
+
+        <form action="/signup" method="POST" class="relative z-10 space-y-5">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-indigo-100/50 uppercase tracking-widest mb-2 ml-1">Username</label>
+                    <input type="text" name="username" id="username" placeholder="johndoe" required
+                        class="input-field w-full px-4 py-3.5 rounded-2xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-indigo-100/50 uppercase tracking-widest mb-2 ml-1">Email</label>
+                    <input type="email" name="email" id="email" placeholder="name@example.com"
+                        class="input-field w-full px-4 py-3.5 rounded-2xl">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-indigo-100/50 uppercase tracking-widest mb-2 ml-1">Password</label>
+                <input type="password" name="password" id="password" placeholder="••••••••" required
+                    class="input-field w-full px-4 py-3.5 rounded-2xl">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-indigo-100/50 uppercase tracking-widest mb-2 ml-1">Confirm Password</label>
+                <input type="password" name="confirm_password" id="confirm_password" placeholder="••••••••" required
+                    class="input-field w-full px-4 py-3.5 rounded-2xl">
+            </div>
+
+            <div class="space-y-3">
+                <% if(typeof message !== "undefined" && message) { %>
+                    <div class="bg-red-500/10 text-red-400 p-3.5 rounded-xl text-xs font-bold text-center border border-red-500/20">
+                        <i class="fas fa-circle-exclamation mr-2"></i> <%= message %>
+                    </div>
+                <% } %>
+
+                <% if(typeof emailError !== "undefined" && emailError) { %>
+                    <div class="bg-orange-500/10 text-orange-400 p-3.5 rounded-xl text-xs font-bold text-center border border-orange-500/20">
+                        <i class="fas fa-envelope-open-text mr-2"></i> <%= emailError %>
+                    </div>
+                <% } %>
+
+                <% if (locals.validationErrors && validationErrors.length > 0) { %>
+                    <div class="bg-orange-500/10 text-orange-400 p-3.5 rounded-xl text-xs font-bold text-center border border-orange-500/20">
+                        <ul class="list-none">
+                            <% for (const error of validationErrors) { %>
+                                <li><i class="fas fa-triangle-exclamation mr-1"></i> <%= error.msg %></li>
+                            <% } %>
+                        </ul>
+                    </div>
+                <% } %>
+            </div>
+
+            <button type="submit" 
+                class="btn-gradient w-full text-white font-bold py-4 px-6 rounded-2xl shadow-xl mt-4 group flex items-center justify-center gap-2">
+                <span>Get Started</span>
+                <i class="fas fa-rocket text-xs transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"></i>
+            </button>
+        </form>
+
+        <div class="relative z-10 mt-8 text-center text-sm">
+            <p class="text-indigo-100/40">Already have an account? 
+                <a href="/login" class="text-indigo-400 font-bold hover:text-indigo-300 transition border-b border-indigo-400/30 hover:border-indigo-300">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

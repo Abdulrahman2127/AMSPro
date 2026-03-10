@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= content.title %> | AMS Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"> 
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 50%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+
+        .glass-article {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 3rem;
+        }
+
+        .prose-content {
+            line-height: 2;
+            letter-spacing: 0.01em;
+            color: #cbd5e1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .floating-nav {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-50 p-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="/home" class="floating-nav px-5 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-2 text-white hover:scale-105 transition-all">
+                <i class="fas fa-chevron-left text-xs"></i> Back to Home
+            </a>
+            <div class="flex gap-3">
+                <button onclick="window.print()" class="floating-nav p-2.5 rounded-2xl text-indigo-400 hover:text-white transition">
+                    <i class="fas fa-print"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 pt-32 pb-20">
+        
+        <header class="mb-12 text-center">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-widest mb-8">
+                <i class="fas fa-feather-alt"></i>
+                <span>Published Article</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-8 leading-[1.1] tracking-tight">
+                <%= content.title %>
+            </h1>
+
+            <div class="flex items-center justify-center gap-6 text-gray-500 font-medium">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white text-xs">
+                        <%= content.author.charAt(0).toUpperCase() %>
+                    </div>
+                    <span class="text-gray-300"><%= content.author %></span>
+                </div>
+                <span class="w-1 h-1 rounded-full bg-gray-700"></span>
+                <div class="flex items-center gap-2">
+                    <i class="far fa-calendar-alt text-xs"></i>
+                    <span><%= moment(content.createdAt).format("MMMM DD, YYYY") %></span>
+                </div>
+            </div>
+        </header>
+
+        <article class="glass-article p-8 md:p-16 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 blur-[100px] -z-10"></div>
+            
+            <div class="mb-12 p-8 rounded-[2rem] bg-white/[0.03] border border-white/10 italic text-xl text-indigo-200/80 leading-relaxed font-light">
+                "<%= content.summary %>"
+            </div>
+
+            <div class="prose-content text-lg md:text-xl space-y-8">
+                <%= content.content || "No detailed content available for this article." %>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-6">
+                <div class="flex gap-4">
+                    <button class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-blue-500/20 hover:text-blue-400 transition">
+                        <i class="fab fa-twitter"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-indigo-500/20 hover:text-indigo-400 transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </button>
+                </div>
+                <a href="/home" class="text-indigo-400 font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                    Next Article <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </article>
+
+        <div class="mt-20 text-center opacity-20">
+            <div class="text-2xl font-black tracking-tighter italic">AMS <span class="text-indigo-500">PRO</span></div>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('backdrop-blur-xl', 'bg-slate-950/50');
+            } else {
+                nav.classList.remove('backdrop-blur-xl', 'bg-slate-950/50');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Article | AMS Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"> 
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.12) 0px, transparent 50%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .input-field:focus {
+            border-color: #6366f1;
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .back-link {
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #818cf8;
+            transform: translateX(-4px);
+        }
+
+        ::placeholder {
+            color: rgba(148, 163, 184, 0.4);
+        }
+
+        .typewriter {
+            
+            --blue: #5C86FF;
+            --blue-dark: #275EFE;
+            --key: #fff;
+            --paper: #EEF0FD;
+            --text: #D3D4EC;
+            --tool: #FBC56C;
+            --duration: 3s;
+            position: relative;
+            -webkit-animation: bounce05 var(--duration) linear infinite;
+            animation: bounce05 var(--duration) linear infinite;
+        }
+
+        .typewriter .slide {
+            width: 92px;
+            height: 20px;
+            border-radius: 3px;
+            margin-left: 14px;
+            transform: translateX(14px);
+            background: linear-gradient(var(--blue), var(--blue-dark));
+            -webkit-animation: slide05 var(--duration) ease infinite;
+            animation: slide05 var(--duration) ease infinite;
+        }
+
+        .typewriter .slide:before,
+        .typewriter .slide:after,
+        .typewriter .slide i:before {
+            content: "";
+            position: absolute;
+            background: var(--tool);
+        }
+
+        .typewriter .slide:before {
+            width: 2px;
+            height: 8px;
+            top: 6px;
+            left: 100%;
+        }
+
+        .typewriter .slide:after {
+            left: 94px;
+            top: 3px;
+            height: 14px;
+            width: 6px;
+            border-radius: 3px;
+        }
+
+        .typewriter .slide i {
+            display: block;
+            position: absolute;
+            right: 100%;
+            width: 6px;
+            height: 4px;
+            top: 4px;
+            background: var(--tool);
+        }
+
+        .typewriter .slide i:before {
+            right: 100%;
+            top: -2px;
+            width: 4px;
+            border-radius: 2px;
+            height: 14px;
+        }
+
+        .typewriter .paper {
+            position: absolute;
+            left: 24px;
+            top: -26px;
+            width: 40px;
+            height: 46px;
+            border-radius: 5px;
+            background: var(--paper);
+            transform: translateY(46px);
+            -webkit-animation: paper05 var(--duration) linear infinite;
+            animation: paper05 var(--duration) linear infinite;
+        }
+
+        .typewriter .paper:before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            top: 7px;
+            border-radius: 2px;
+            height: 4px;
+            transform: scaleY(0.8);
+            background: var(--text);
+            box-shadow: 0 12px 0 var(--text), 0 24px 0 var(--text), 0 36px 0 var(--text);
+        }
+
+        .typewriter .keyboard {
+            width: 120px;
+            height: 56px;
+            margin-top: -10px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .typewriter .keyboard:before,
+        .typewriter .keyboard:after {
+            content: "";
+            position: absolute;
+        }
+
+        .typewriter .keyboard:before {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 7px;
+            background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+            transform: perspective(10px) rotateX(2deg);
+            transform-origin: 50% 100%;
+        }
+
+        .typewriter .keyboard:after {
+            left: 2px;
+            top: 25px;
+            width: 11px;
+            height: 4px;
+            border-radius: 2px;
+            box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            -webkit-animation: keyboard05 var(--duration) linear infinite;
+            animation: keyboard05 var(--duration) linear infinite;
+        }
+
+        @keyframes bounce05 {
+
+            85%,
+            92%,
+            100% {
+                transform: translateY(0);
+            }
+
+            89% {
+                transform: translateY(-4px);
+            }
+
+            95% {
+                transform: translateY(2px);
+            }
+        }
+
+        @keyframes slide05 {
+            5% {
+                transform: translateX(14px);
+            }
+
+            15%,
+            30% {
+                transform: translateX(6px);
+            }
+
+            40%,
+            55% {
+                transform: translateX(0);
+            }
+
+            65%,
+            70% {
+                transform: translateX(-4px);
+            }
+
+            80%,
+            89% {
+                transform: translateX(-12px);
+            }
+
+            100% {
+                transform: translateX(14px);
+            }
+        }
+
+        @keyframes paper05 {
+            5% {
+                transform: translateY(46px);
+            }
+
+            20%,
+            30% {
+                transform: translateY(34px);
+            }
+
+            40%,
+            55% {
+                transform: translateY(22px);
+            }
+
+            65%,
+            70% {
+                transform: translateY(10px);
+            }
+
+            80%,
+            85% {
+                transform: translateY(0);
+            }
+
+            92%,
+            100% {
+                transform: translateY(46px);
+            }
+        }
+
+        @keyframes keyboard05 {
+
+            5%,
+            12%,
+            21%,
+            30%,
+            39%,
+            48%,
+            57%,
+            66%,
+            75%,
+            84% {
+                box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            }
+
+            9% {
+                box-shadow: 15px 2px 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            }
+
+            18% {
+                box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 2px 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            }
+
+            27% {
+                box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 12px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            }
+
+            36% {
+                box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 12px 0 var(--key), 60px 12px 0 var(--key), 68px 12px 0 var(--key), 83px 10px 0 var(--key);
+            }
+
+            45% {
+                box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 2px 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            }
+
+            54% {
+                box-shadow: 15px 0 0 var(--key), 30px 2px 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            }
+
+            63% {
+                box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 12px 0 var(--key);
+            }
+
+            72% {
+                box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 2px 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 10px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            }
+
+            81% {
+                box-shadow: 15px 0 0 var(--key), 30px 0 0 var(--key), 45px 0 0 var(--key), 60px 0 0 var(--key), 75px 0 0 var(--key), 90px 0 0 var(--key), 22px 10px 0 var(--key), 37px 12px 0 var(--key), 52px 10px 0 var(--key), 60px 10px 0 var(--key), 68px 10px 0 var(--key), 83px 10px 0 var(--key);
+            }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col items-center justify-center p-6 antialiased">
+
+    <div class="w-full max-w-2xl mb-6">
+        <a href="/home" class="back-link inline-flex items-center gap-2 text-indigo-100/40 text-sm font-semibold">
+            <i class="fas fa-arrow-left text-xs"></i>
+            Back to Home
+            <div class="typewriter ">
+                <div class="slide"><i></i></div>
+                <div class="paper"></div>
+                <div class="keyboard"></div>
+            </div>
+        </a>
+
+    </div>
+
+
+    <div class="glass-card w-full max-w-2xl p-8 md:p-12 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-indigo-500/10 blur-[80px] rounded-full"></div>
+
+
+        <div class="relative z-10 mb-10">
+            <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Create New Article</h2>
+
+            <p class="text-indigo-100/40 font-medium">Share your thoughts with the world</p>
+        </div>
+
+
+        <form id="addItemForm" action="/createItem" method="POST" class="relative z-10 space-y-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs font-bold text-indigo-100/50 uppercase tracking-widest mb-3 ml-1">Author
+                        Name</label>
+                    <div class="relative">
+                        <i
+                            class="fas fa-user-pen absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500/40 text-sm"></i>
+                        <input type="text" id="author" name="author" placeholder="Your name" required
+                            class="input-field w-full pl-11 pr-4 py-3.5 rounded-2xl">
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        class="block text-xs font-bold text-indigo-100/50 uppercase tracking-widest mb-3 ml-1">Article
+                        Title</label>
+                    <div class="relative">
+                        <i
+                            class="fas fa-heading absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500/40 text-sm"></i>
+                        <input type="text" id="title" name="title" placeholder="A catchy title..." required
+                            class="input-field w-full pl-11 pr-4 py-3.5 rounded-2xl">
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label
+                    class="block text-xs font-bold text-indigo-100/50 uppercase tracking-widest mb-3 ml-1">Summary</label>
+                <textarea id="summary" name="summary" placeholder="Briefly describe what this is about..." rows="2"
+                    required class="input-field w-full px-5 py-4 rounded-2xl resize-none"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-indigo-100/50 uppercase tracking-widest mb-3 ml-1">Full
+                    Content</label>
+                <textarea id="content" name="content" placeholder="Start writing your masterpiece here..." rows="8"
+                    required class="input-field w-full px-5 py-4 rounded-2xl"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                <button type="submit"
+                    class="btn-save flex-[2] text-white font-bold py-4 px-8 rounded-2xl flex items-center justify-center gap-3">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Publish Article
+                </button>
+                <a href="/home"
+                    class="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 font-bold py-4 px-8 rounded-2xl transition text-center">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

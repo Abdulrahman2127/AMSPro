@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Password | AMS Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"> 
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.15) 0px, transparent 50%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2.5rem;
+        }
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-6">
+
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-500/10 rounded-3xl mb-4 border border-indigo-500/20">
+                <i class="fas fa-key text-indigo-500 text-2xl"></i>
+            </div>
+            <h1 class="text-2xl font-extrabold tracking-tight">Update Password</h1>
+            <p class="text-indigo-100/40 text-sm mt-2">Ensure your account stays secure</p>
+        </div>
+
+        <div class="glass-card p-8 shadow-2xl">
+            <% if (error) { %>
+                <div class="mb-6 flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 text-xs font-bold animate-pulse">
+                    <i class="fas fa-circle-exclamation"></i>
+                    <span><%= error %></span>
+                </div>
+            <% } %>
+
+            <form action="/changePassword?_method=PUT" method="POST" class="space-y-6">
+                
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-indigo-100/30 uppercase tracking-widest ml-1">Current Password</label>
+                    <div class="relative">
+                        <input type="password" name="currentPassword" required
+                               class="input-field w-full p-4 pl-12 rounded-2xl text-sm font-medium">
+                        <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500/40 text-xs"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-indigo-100/30 uppercase tracking-widest ml-1">New Password</label>
+                    <div class="relative">
+                        <input type="password" name="newPassword" required
+                               class="input-field w-full p-4 pl-12 rounded-2xl text-sm font-medium">
+                        <i class="fas fa-shield-alt absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500/40 text-xs"></i>
+                    </div>
+                </div>
+
+                <button type="submit" 
+                        class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-2xl shadow-lg shadow-indigo-600/20 transition-all transform hover:-translate-y-1 active:scale-95">
+                    Update Security Key
+                </button>
+
+                <a href="/profile" class="block text-center text-xs font-bold text-indigo-100/20 hover:text-indigo-400 transition">
+                    Nevermind, take me back
+                </a>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
