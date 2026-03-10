@@ -71,7 +71,7 @@ PROJECT-DB2
 
 🚀 Getting Started
 
-1. Clone the Repo: git clone https://github.com/yourusername/ams-pro.git
+1. Clone the Repo: git clone https://github.com/Abdulrahman2127/AMSPro?tab=readme-ov-file
 2. Install Dependencies: npm install
 3. Setup Environment: Configure your .env with MONGODB_URL and JWT_SECRET.
 4. Run Server: npm start
