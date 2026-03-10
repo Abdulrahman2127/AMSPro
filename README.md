@@ -13,13 +13,13 @@
 ## 📸 Gallery (UI Showcase)
 
 <p align="center">
-  <img src="public/images/landing.jpg" width="48%" alt="Landing Page">
-  <img src="public/images/dashboard.jpg" width="48%" alt="Command Center">
+  <img src="public/img/Landing%20Page.png" width="48%" alt="Landing Page">
+  <img src="public/img/Command%20Center.png" width="48%" alt="Command Center">
 </p>
 
 <p align="center">
-  <img src="public/images/identity-hub.jpg" width="48%" alt="Identity Hub">
-  <img src="public/images/profile.jpg" width="48%" alt="User Profile">
+  <img src="public/img/Identity%20Hub.png" width="48%" alt="Identity Hub">
+  <img src="public/img/User%20Profile.png" width="48%" alt="User Profile">
 </p>
 
 ---
